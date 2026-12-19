@@ -248,3 +248,60 @@ Content-Type: application/json
 {
   "status": "confirmed"
 }
+
+
+###اختبار الرندر 
+
+POST https://mydoctor-backend-luav.onrender.com/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Password123"
+}
+
+### تسجيل حساب أدمن
+POST http://mydoctor-backend-luav.onrender.com/api/auth/register
+Content-Type: application/json
+
+{
+  "full_name": "Rafik Admin",
+  "email": "Rafik1@example.com",
+  "password": "Password123",
+  "role": "admin"
+}
+
+### تسجيل دخول الأدمن
+POST http://mydoctor-backend-luav.onrender.com/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "Rafik1@example.com",
+  "password": "Password123"
+}
+
+### تسجيل طبيب جديد
+POST http://mydoctor-backend-luav.onrender.com/api/auth/register
+Content-Type: application/json
+
+{
+  "full_name": "Dr-Youcef",
+  "email": "Youcef@example.com",
+  "password": "Password123",
+  "role": "doctor",
+  "specialty": "Generaliste",
+  "latitude": 35.1601,
+  "longitude": 4.4706
+}
+### تسجيل دخول الطبيب للحصول على Token
+POST http://mydoctor-backend-luav.onrender.com/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "Youcef@example.com",
+  "password": "Password123"
+}
+### اعتماد الطبيب من طرف الأدمن
+PATCH http://mydoctor-backend-luav.onrender.com/api/admin/doctors/1/verify
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
